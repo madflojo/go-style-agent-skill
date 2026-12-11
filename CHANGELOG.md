@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.4](https://github.com/madflojo/go-style-agent-skill/compare/v1.0.3...v1.0.4) (2026-12-11)
+
+
+### Documentation
+
+* **install:** correct skill installation commands - Documentation Hunter ([#19](https://github.com/madflojo/go-style-agent-skill/issues/19)) ([2b0cfb0](https://github.com/madflojo/go-style-agent-skill/commit/2b0cfb0088cf0f4e247a2c21b7a741fc713b43ec))
+
+
+### Continuous Integration
+
+* **dependabot:** check for updates daily ([37e1e6e](https://github.com/madflojo/go-style-agent-skill/commit/37e1e6e30765bc2bbc27a3180c173200d7153cce))
+* **deps:** bump actions/checkout from 4 to 7 ([1de27f8](https://github.com/madflojo/go-style-agent-skill/commit/1de27f8774e3cbca0b6978970b979e716f301308))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([1a30956](https://github.com/madflojo/go-style-agent-skill/commit/1a309564c7cde73ec7623135879951cb2c2b53c1))
+* **deps:** bump DavidAnson/markdownlint-cli2-action from 19 to 25 ([8605073](https://github.com/madflojo/go-style-agent-skill/commit/8605073e46b207e49000a611ff500532718d6c06))
+* standardize repository maintenance ([bee2d94](https://github.com/madflojo/go-style-agent-skill/commit/bee2d9483a9d8ad44d639a0bac7f3dad3e2f4100))
+
 ## [1.0.3](https://github.com/madflojo/go-style-agent-skill/compare/v1.0.2...v1.0.3) (2026-06-13)
 
 
