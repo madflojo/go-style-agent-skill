@@ -74,6 +74,11 @@ Install with GitHub CLI:
 gh skill install madflojo/go-style-agent-skill go-style-guide --scope user
 ```
 
+Non-interactive GitHub CLI installs default to GitHub Copilot under
+`~/.copilot/skills`. For Codex, add `--agent codex` to any GitHub CLI
+command shown here, including pinned installs, to use `~/.agents/skills`.
+Choose another supported `--agent` value or run interactively to select one.
+
 Install with npm via `npx`:
 
 ```bash
@@ -88,8 +93,8 @@ gh skill install madflojo/go-style-agent-skill go-style-guide --scope user --pin
 gh skill install madflojo/go-style-agent-skill go-style-guide --scope user --pin <commit-sha>
 ```
 
-Both commands install the skill into the appropriate user-level skill
-directory automatically.
+Both tools install at user scope here. The GitHub CLI destination depends on
+the selected agent.
 
 If you prefer a manual install, copy the `skills/go-style-guide/` directory
 into either:
