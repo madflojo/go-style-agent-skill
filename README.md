@@ -71,7 +71,7 @@ You can install this skill with either GitHub CLI or the `skills` npm package.
 Install with GitHub CLI:
 
 ```bash
-gh skill install madflojo/go-style-agent-skill
+gh skill install madflojo/go-style-agent-skill --scope user
 ```
 
 Install with npm via `npx`:
@@ -84,8 +84,8 @@ Optional: pin the GitHub CLI install to a release tag or commit SHA when you
 want reproducible installs:
 
 ```bash
-gh skill install madflojo/go-style-agent-skill@v1.0.0
-gh skill install madflojo/go-style-agent-skill@<commit-sha>
+gh skill install madflojo/go-style-agent-skill --scope user --pin v1.0.0
+gh skill install madflojo/go-style-agent-skill --scope user --pin <commit-sha>
 ```
 
 Both commands install the skill into the appropriate user-level skill
