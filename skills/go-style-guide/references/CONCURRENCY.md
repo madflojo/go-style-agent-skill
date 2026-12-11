@@ -261,9 +261,12 @@ provide a method to tear it down cleanly.
 ```go
 // Worker processes jobs from a queue in the background.
 type Worker struct {
-    cancel context.CancelFunc
-    wg     sync.WaitGroup
-    log    *slog.Logger
+    mu      sync.Mutex // protects lifecycle state
+    started bool
+    closed  bool
+    cancel  context.CancelFunc
+    wg      sync.WaitGroup
+    log     *slog.Logger
 }
 
 // New creates a Worker. Call Start to begin processing and Close to stop.
@@ -275,9 +278,15 @@ func New(cfg Config) (*Worker, error) {
     return &Worker{log: log}, nil
 }
 
-// Start begins background processing. It is safe to call Close to drain.
+// Start begins background processing at most once. Close permanently stops it.
 func (w *Worker) Start(ctx context.Context) {
+    w.mu.Lock()
+    defer w.mu.Unlock()
+    if w.started || w.closed {
+        return
+    }
     ctx, w.cancel = context.WithCancel(ctx)
+    w.started = true
     w.wg.Add(1)
     go func() {
         defer w.wg.Done()
@@ -287,15 +296,26 @@ func (w *Worker) Start(ctx context.Context) {
 
 // Close signals shutdown and waits for the background goroutine to finish.
 func (w *Worker) Close() {
-    w.cancel()
+    w.mu.Lock()
+    w.closed = true
+    cancel := w.cancel
+    w.mu.Unlock()
+
+    if cancel != nil {
+        cancel()
+    }
     w.wg.Wait()
 }
 ```
 
 This pattern gives callers a clean contract:
 
-- `Start` begins work
-- `Close` stops it and blocks until drained
+- The first `Start` begins work; subsequent calls do nothing, even after exit.
+- `Close` permanently stops the worker and waits for its goroutine to finish.
+- `Close` before `Start` is safe and prevents a later start.
+- Concurrent `Start` and `Close` calls are safe. The lifecycle lock ensures
+  `wg.Add` happens before a closing caller can wait; cancellation and waiting
+  happen outside the lock.
 
 ---
 
